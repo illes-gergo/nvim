@@ -11,7 +11,7 @@ return {
     keys = {
       { "<leader>ch", "<cmd>LspClangdSwitchSourceHeader<cr>", desc = "Switch Source/Header (C/C++)" },
       { "<leader>si", "<cmd>LspClangdShowSymbolInfo<cr>",     desc = "Show symbol info (C/C++)" },
-      { "<leader>rn", "<cmd>lua vim.lsp.buf.rename()<cr>", desc = "Rename symbol" },
+      { "<leader>rn", "<cmd>lua vim.lsp.buf.rename()<cr>",    desc = "Rename symbol" },
     },
     lazy = false,
     config = function()
@@ -26,12 +26,15 @@ return {
           "--query-driver=g++",
           "--fallback-style=llvm",
           "--cross-file-rename",
-        },
+        }
       })
 
       vim.lsp.enable('clangd')
+      vim.lsp.enable('fortls')
       vim.lsp.enable('lua_ls')
       vim.lsp.enable('bashls')
+      vim.lsp.enable('julials')
+      vim.lsp.enable('pylsp')
 
       vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
       vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
